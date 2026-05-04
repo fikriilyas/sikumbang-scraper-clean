@@ -1,0 +1,7 @@
+{
+  "/page": "app/page.js",
+  "/api/lokasi/route": "app/api/lokasi/route.js",
+  "/compare/page": "app/compare/page.js",
+  "/rumah/[id]/page": "app/rumah/[id]/page.js",
+  "/api/compare/route": "app/api/compare/route.js"
+}

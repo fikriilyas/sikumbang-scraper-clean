@@ -1,0 +1,25 @@
+{
+  "name": "sikumbang-scraper",
+  "version": "1.0.0",
+  "description": "Scraper & scheduler untuk data rumah subsidi dari Sikumbang Tapera",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "scrape": "tsx src/index.ts",
+    "schedule": "tsx src/scheduler.ts",
+    "test": "tsx src/index.ts --dry-run",
+    "query": "tsx src/query.ts",
+    "stats": "tsx -e \"import('./src/db/client').then(c => { c.initDb(); const db = c.getDb(); const r = db.prepare('SELECT COUNT(*) as c FROM lokasi').get(); console.log('Total lokasi:', (r).c); c.closeDb(); })\""
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "node-cron": "^3.0.3"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.0",
+    "@types/node-cron": "^3.0.11",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

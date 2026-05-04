@@ -1,0 +1,31 @@
+import Database from 'better-sqlite3'
+import path from 'path'
+import fs from 'fs'
+
+const DB_PATH = path.join(__dirname, '..', '..', 'data', 'sikumbang.db')
+
+let db: Database.Database | null = null
+
+export function getDb(): Database.Database {
+  if (db) return db
+  db = new Database(DB_PATH)
+  db.pragma('journal_mode = WAL')
+  db.pragma('foreign_keys = ON')
+  return db
+}
+
+export function initDb(): void {
+  const d = getDb()
+  const schema = fs.readFileSync(
+    path.join(__dirname, 'schema.sql'),
+    'utf-8'
+  )
+  d.exec(schema)
+}
+
+export function closeDb(): void {
+  if (db) {
+    db.close()
+    db = null
+  }
+}
